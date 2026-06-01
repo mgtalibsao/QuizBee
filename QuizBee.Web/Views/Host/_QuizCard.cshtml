@@ -1,0 +1,27 @@
+@model Quiz
+<article class="card quiz-card @(Model.IsArchived ? "archived" : "")">
+    <div class="d-flex align-items-center justify-content-between gap-2">
+        <div class="quiz-meta">@Model.Questions.Count question@(Model.Questions.Count == 1 ? "" : "s")</div>
+        @if (Model.IsArchived)
+        {
+            <span class="archive-badge">Archived</span>
+        }
+    </div>
+    <h2>@Model.Title</h2>
+    <p>@(string.IsNullOrWhiteSpace(Model.Description) ? "No description" : Model.Description)</p>
+    <div class="d-flex flex-wrap gap-2 mt-auto">
+        <a class="btn btn-outline-primary" asp-action="EditQuiz" asp-route-id="@Model.Id">Review</a>
+        @if (Model.IsArchived)
+        {
+            <form asp-action="RestoreQuiz" asp-route-id="@Model.Id" method="post">
+                <button class="btn btn-success" type="submit">Restore quiz</button>
+            </form>
+        }
+        else
+        {
+            <form asp-action="Launch" asp-route-id="@Model.Id" method="post">
+                <button class="btn btn-primary" type="submit">Launch</button>
+            </form>
+        }
+    </div>
+</article>

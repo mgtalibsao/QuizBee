@@ -1,0 +1,52 @@
+@model DisplayViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@Model.QuizTitle - Live display</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="display-body">
+    <main id="display-app" class="display-app" data-pin="@Model.Pin">
+        <section class="display-topline">
+            <div>
+                <p class="eyebrow">QUIZ BEE LIVE</p>
+                <h1>@Model.QuizTitle</h1>
+            </div>
+            <div class="live-counter"><strong id="display-connected-count">0</strong><span>connected</span></div>
+        </section>
+        <div id="display-error" class="alert alert-danger d-none"></div>
+        <section id="display-lobby" class="display-lobby">
+            <div>
+                <p class="display-kicker">Scan to join or visit</p>
+                <a class="join-link display-join-link" href="@Model.JoinUrl">@Model.JoinUrl</a>
+                <div class="display-pin">@Model.Pin</div>
+                <p class="display-kicker">Game PIN</p>
+                <div id="display-participants" class="display-participants"></div>
+            </div>
+            <img src="/qr/join/@Model.Pin" alt="QR code for guest join page" />
+        </section>
+        <section id="display-stage" class="display-stage d-none">
+            <div class="stage-topline">
+                <span id="display-state">Lobby</span>
+                <span id="display-progress"></span>
+                <span id="display-timer" class="display-timer-pill" aria-live="polite"></span>
+                <span id="display-auto-advance"></span>
+            </div>
+            <h2 id="display-question-text">Waiting for the host...</h2>
+            <img id="display-question-image" class="question-image d-none" alt="Question image" />
+            <div id="display-options" class="answer-grid"></div>
+            <div id="display-question-winner" class="question-winner"></div>
+            <div id="display-answer-chart" class="answer-chart answer-chart-projector"></div>
+            <div id="display-leaderboard" class="leaderboard"></div>
+        </section>
+    </main>
+    <script src="~/lib/signalr/signalr.min.js"></script>
+    <script src="~/js/display-live.js" asp-append-version="true"></script>
+</body>
+</html>

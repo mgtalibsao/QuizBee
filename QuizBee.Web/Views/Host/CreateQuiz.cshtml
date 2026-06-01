@@ -1,0 +1,52 @@
+@model QuizFormViewModel
+@{
+    ViewData["Title"] = "Create quiz";
+}
+<div class="narrow-card card">
+    <p class="eyebrow">NEW QUIZ</p>
+    <h1 class="h2">Create a quiz</h1>
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <label asp-for="Title" class="form-label mt-3"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+        <label asp-for="Description" class="form-label mt-3"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+        <label asp-for="QuestionWinnerAnnouncementMode" class="form-label mt-3">Fastest-answer announcements</label>
+        <select asp-for="QuestionWinnerAnnouncementMode" asp-items="Html.GetEnumSelectList<QuestionWinnerAnnouncementMode>()" class="form-select"></select>
+        <div class="form-text">Choose manual reveal, automatic top-three reveal, or keep question winners hidden.</div>
+        <label asp-for="LeaderboardAnnouncementMode" class="form-label mt-3">Cumulative scoreboard</label>
+        <select asp-for="LeaderboardAnnouncementMode" asp-items="Html.GetEnumSelectList<LeaderboardAnnouncementMode>()" class="form-select"></select>
+        <div class="form-check mt-3">
+            <input asp-for="PresentationScoreboardEnabled" class="form-check-input" />
+            <label asp-for="PresentationScoreboardEnabled" class="form-check-label">Allow scoreboard on the presentation display</label>
+        </div>
+        <label asp-for="ScoringMode" class="form-label mt-3">Scoring mode</label>
+        <select asp-for="ScoringMode" asp-items="Html.GetEnumSelectList<ScoringMode>()" class="form-select"></select>
+        <div class="form-check mt-3">
+            <input asp-for="AllowLateJoining" class="form-check-input" />
+            <label asp-for="AllowLateJoining" class="form-check-label">Allow guests to join after the quiz starts</label>
+        </div>
+        <label asp-for="MaximumGuestCount" class="form-label mt-3">Maximum guests</label>
+        <input asp-for="MaximumGuestCount" class="form-control" min="1" max="1000" />
+        <div class="form-text">The default supports up to 200 guests.</div>
+        <div class="form-check mt-3">
+            <input asp-for="ShowAnswerDistributionChart" class="form-check-input" />
+            <label asp-for="ShowAnswerDistributionChart" class="form-check-label">Show answer distribution chart after each round</label>
+        </div>
+        <div class="form-check mt-3">
+            <input asp-for="AutomaticallyAdvanceAfterTimeout" class="form-check-input" />
+            <label asp-for="AutomaticallyAdvanceAfterTimeout" class="form-check-label">Automatically continue through projector results and open the next question</label>
+        </div>
+        <label asp-for="AnswerDistributionDisplaySeconds" class="form-label mt-3">Answer graph duration</label>
+        <input asp-for="AnswerDistributionDisplaySeconds" class="form-control" min="3" max="15" />
+        <label asp-for="RoundWinnerDisplaySeconds" class="form-label mt-3">Winner animation duration</label>
+        <input asp-for="RoundWinnerDisplaySeconds" class="form-control" min="2" max="10" />
+        <label asp-for="LeaderboardDisplaySeconds" class="form-label mt-3">Leaderboard duration</label>
+        <input asp-for="LeaderboardDisplaySeconds" class="form-control" min="3" max="15" />
+        <label asp-for="WinnerRevealAnimation" class="form-label mt-3">Winner reveal animation</label>
+        <select asp-for="WinnerRevealAnimation" asp-items="Html.GetEnumSelectList<WinnerRevealAnimation>()" class="form-select"></select>
+        <button class="btn btn-primary mt-4" type="submit">Create and add questions</button>
+    </form>
+</div>

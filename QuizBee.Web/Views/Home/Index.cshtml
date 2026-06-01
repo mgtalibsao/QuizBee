@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Join";
+}
+<section class="hero-grid">
+    <div>
+        <p class="eyebrow">LIVE QUIZ EXPERIENCE</p>
+        <h1>Bring the room into one live quiz.</h1>
+        <p class="lead-copy">Join from any phone browser using mobile data or Wi-Fi. No account and no app install required.</p>
+        <div class="feature-pills">
+            <span>Live scoring</span><span>Image rounds</span><span>200-player tested</span>
+        </div>
+    </div>
+    <div class="card join-card">
+        <h2>Join a game</h2>
+        <p>Enter the PIN shown by your host.</p>
+        <form asp-controller="Play" asp-action="Index" method="get">
+            <label class="form-label" for="pin">Game PIN</label>
+            <input class="form-control form-control-lg pin-input" id="pin" name="pin" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" maxlength="6" placeholder="123456" required />
+            <label class="form-label mt-3" for="nickname">Nickname</label>
+            <input class="form-control form-control-lg" id="nickname" name="nickname" autocomplete="nickname" maxlength="40" placeholder="Your nickname" required />
+            <button class="btn btn-primary btn-lg w-100 mt-4" type="submit">Join quiz</button>
+        </form>
+    </div>
+</section>

@@ -1,0 +1,71 @@
+@model LiveHostViewModel
+@{
+    ViewData["Title"] = "Live host";
+}
+<div id="host-app" data-pin="@Model.Pin">
+    <section class="live-header">
+        <div>
+            <p class="eyebrow">LIVE HOST CONTROL</p>
+            <h1>@Model.QuizTitle</h1>
+            <a class="btn btn-outline-primary mt-2" href="/display/@Model.Pin" target="_blank" rel="noopener">Open display</a>
+        </div>
+        <div class="live-counter"><strong id="connected-count">0</strong><span>connected</span></div>
+    </section>
+    <div id="host-error" class="alert alert-danger d-none"></div>
+    <section id="lobby-panel" class="host-lobby">
+        <div class="card lobby-pin">
+            <p>Join at</p>
+            <a class="join-link" href="@Model.JoinUrl" target="_blank" rel="noopener">@Model.JoinUrl</a>
+            <div class="display-pin">@Model.Pin</div>
+            <span>Game PIN</span>
+        </div>
+        <div class="card qr-card">
+            <img src="/qr/join/@Model.Pin" alt="QR code for guest join page" />
+            <p>Scan to join</p>
+        </div>
+    </section>
+    <section class="card live-stage">
+        <div class="stage-topline">
+            <span id="state-label">Lobby</span>
+            <span id="question-progress"></span>
+            <span id="timer"></span>
+        </div>
+        <h2 id="question-text">Waiting for players...</h2>
+        <img id="question-image" class="question-image d-none" alt="Question image" />
+        <div id="options" class="answer-grid"></div>
+        <div id="question-winner" class="question-winner"></div>
+        <div id="answer-chart" class="answer-chart"></div>
+        <div id="leaderboard" class="leaderboard"></div>
+    </section>
+    <section class="host-status-strip">
+        <span id="winner-status" class="status-chip">Winner announcement: waiting</span>
+        <span id="scoreboard-status" class="status-chip">Scoreboard: hidden</span>
+        <span id="auto-advance-status" class="status-chip">Auto advance: checking settings</span>
+        <span id="answer-chart-status" class="status-chip">Answer chart: checking settings</span>
+    </section>
+    <section class="host-controls" aria-label="Host controls">
+        <div class="host-controls-primary">
+            <button id="start-game" class="btn btn-primary btn-lg">Start game</button>
+            <button id="close-question" class="btn btn-warning btn-lg d-none">Close question</button>
+            <button id="next-question" class="btn btn-primary btn-lg d-none">Next question now</button>
+            <button id="advance-presentation" class="btn btn-info btn-lg d-none">Continue display</button>
+            <button id="reveal-fastest" class="btn btn-success btn-lg d-none">Reveal fastest guest</button>
+            <button id="reveal-top-three" class="btn btn-success btn-lg d-none">Reveal top 3 fastest</button>
+            <button id="skip-winner" class="btn btn-outline-secondary btn-lg d-none">Skip announcement</button>
+        </div>
+        <div class="host-controls-secondary">
+            <button id="show-leaderboard" class="btn btn-info btn-lg d-none">Show scoreboard</button>
+            <button id="hide-scoreboard" class="btn btn-outline-info btn-lg d-none">Hide scoreboard</button>
+            <button id="pause-auto-advance" class="btn btn-outline-warning btn-lg d-none">Pause auto advance</button>
+            <button id="resume-auto-advance" class="btn btn-warning btn-lg d-none">Resume auto advance</button>
+            <button id="show-answer-chart" class="btn btn-info btn-lg d-none">Show answer chart</button>
+            <button id="hide-answer-chart" class="btn btn-outline-info btn-lg d-none">Hide answer chart</button>
+            <button id="toggle-lock" class="btn btn-outline-light btn-lg">Lock joining</button>
+            <span id="answer-count" class="answer-count"></span>
+        </div>
+    </section>
+</div>
+@section Scripts {
+    <script src="~/lib/signalr/signalr.min.js"></script>
+    <script src="~/js/host-live.js" asp-append-version="true"></script>
+}

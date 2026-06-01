@@ -1,0 +1,39 @@
+@model QuestionFormViewModel
+@{
+    ViewData["Title"] = "Edit question";
+}
+<div class="narrow-card card">
+    <h1 class="h2">Edit question</h1>
+    <form method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <label asp-for="Text" class="form-label mt-3">Question</label>
+        <textarea asp-for="Text" class="form-control" rows="3"></textarea>
+        <div class="row mt-3">
+            <div class="col">
+                <label asp-for="TimerSeconds" class="form-label"></label>
+                <input asp-for="TimerSeconds" class="form-control" />
+            </div>
+            <div class="col">
+                <label asp-for="BasePoints" class="form-label"></label>
+                <input asp-for="BasePoints" class="form-control" />
+            </div>
+        </div>
+        @if (Model.ExistingImagePath is not null)
+        {
+            <img class="editor-preview mt-3" src="@Model.ExistingImagePath" alt="Current question image" />
+        }
+        <label asp-for="Image" class="form-label mt-3">Replace image (optional)</label>
+        <input asp-for="Image" class="form-control" accept=".jpg,.jpeg,.png,.webp,.gif" />
+        <label class="form-label mt-3">Answers</label>
+        @for (var index = 0; index < 4; index++)
+        {
+            <div class="input-group mb-2">
+                <div class="input-group-text">
+                    <input class="form-check-input mt-0" type="radio" name="CorrectOptionIndex" value="@index" @(Model.CorrectOptionIndex == index ? "checked" : "") />
+                </div>
+                <input class="form-control" name="Options[@index]" value="@Model.Options.ElementAtOrDefault(index)" maxlength="240" />
+            </div>
+        }
+        <button class="btn btn-primary mt-3" type="submit">Save question</button>
+    </form>
+</div>

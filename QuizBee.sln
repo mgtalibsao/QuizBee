@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuizBee.Web", "QuizBee.Web\QuizBee.Web.csproj", "{71D4490F-2D3C-479A-BAC5-D4F10F0BBC19}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuizBee.Tests", "QuizBee.Tests\QuizBee.Tests.csproj", "{C1EF6ADA-F058-4576-98FD-D6AA4B7673D3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{71D4490F-2D3C-479A-BAC5-D4F10F0BBC19}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{71D4490F-2D3C-479A-BAC5-D4F10F0BBC19}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{71D4490F-2D3C-479A-BAC5-D4F10F0BBC19}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{71D4490F-2D3C-479A-BAC5-D4F10F0BBC19}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C1EF6ADA-F058-4576-98FD-D6AA4B7673D3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C1EF6ADA-F058-4576-98FD-D6AA4B7673D3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C1EF6ADA-F058-4576-98FD-D6AA4B7673D3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C1EF6ADA-F058-4576-98FD-D6AA4B7673D3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

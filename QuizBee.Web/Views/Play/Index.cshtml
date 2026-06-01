@@ -1,0 +1,40 @@
+@model GuestPlayViewModel
+@{
+    ViewData["Title"] = "Play";
+    Layout = "_GuestLayout";
+}
+<div id="guest-app" class="guest-app" data-pin="@Model.Pin" data-nickname="@Model.Nickname">
+    <section id="guest-join" class="narrow-card card guest-join-card">
+        <p class="eyebrow">JOIN LIVE QUIZ</p>
+        <h1>Ready to play?</h1>
+        <p class="guest-intro">Enter your nickname and step into the live room. No account needed.</p>
+        <form id="guest-join-form">
+            <label class="form-label" for="guest-pin">Game PIN</label>
+            <input class="form-control form-control-lg pin-input" id="guest-pin" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" maxlength="6" value="@Model.Pin" required />
+            <label class="form-label mt-3" for="guest-nickname">Nickname</label>
+            <input class="form-control form-control-lg" id="guest-nickname" autocomplete="nickname" maxlength="40" value="@Model.Nickname" placeholder="Your nickname" required />
+            <button id="guest-join-button" class="btn btn-primary btn-lg w-100 mt-4" type="submit">Join quiz</button>
+        </form>
+    </section>
+    <section id="guest-stage" class="d-none">
+        <div class="guest-topline" aria-live="polite">
+            <span class="connection-pill"><span class="connection-dot"></span><span id="guest-status">Connecting...</span></span>
+            <strong id="guest-top-progress" class="progress-pill"></strong>
+            <strong id="guest-timer" class="timer-pill"></strong>
+        </div>
+        <div class="card guest-question">
+            <p id="guest-progress" class="eyebrow"></p>
+            <h1 id="guest-question-text">Waiting for the host...</h1>
+            <img id="guest-question-image" class="question-image d-none" alt="Question image" />
+            <div id="guest-options" class="answer-grid"></div>
+            <div id="guest-feedback" class="feedback" aria-live="polite"></div>
+            <div id="guest-question-winner" class="question-winner" aria-live="polite"></div>
+            <div id="guest-leaderboard" class="leaderboard"></div>
+        </div>
+    </section>
+    <div id="guest-error" class="alert alert-danger mt-3 d-none" role="alert"></div>
+</div>
+@section Scripts {
+    <script src="~/lib/signalr/signalr.min.js"></script>
+    <script src="~/js/guest-play.js" asp-append-version="true"></script>
+}

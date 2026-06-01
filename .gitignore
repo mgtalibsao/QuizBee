@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+.vs/
+node_modules/
+.tools/
+QuizBee.Web/wwwroot/uploads/
+QuizBee.Web/appsettings.Production.json
+*.user
+*.suo
+TestResults/

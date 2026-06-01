@@ -1,0 +1,235 @@
+@model QuizEditViewModel
+@{
+    ViewData["Title"] = "Edit quiz";
+}
+<div class="page-heading">
+    <div>
+        <a class="back-link" asp-action="Index">&larr; Dashboard</a>
+        <h1>@Model.Quiz.Title</h1>
+    </div>
+    @if (!Model.Quiz.IsArchived)
+    {
+        <form asp-action="Launch" asp-route-id="@Model.Quiz.Id" method="post">
+            <button class="btn btn-primary btn-lg" type="submit">Launch live quiz</button>
+        </form>
+    }
+</div>
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+<div class="editor-grid">
+    <section>
+        <div class="card editor-card">
+            <h2>Quiz details</h2>
+            <form asp-action="UpdateQuiz" asp-route-id="@Model.Quiz.Id" method="post">
+                <label class="form-label">Title</label>
+                <input class="form-control" name="Title" value="@Model.Quiz.Title" required maxlength="160" />
+                <label class="form-label mt-3">Description</label>
+                <textarea class="form-control" name="Description" rows="3" maxlength="600">@Model.Quiz.Description</textarea>
+                <h3 class="h5 mt-4">Gameplay</h3>
+                <label class="form-label mt-3">Fastest-answer announcements</label>
+                <select class="form-select" name="QuestionWinnerAnnouncementMode">
+                    @foreach (var mode in Enum.GetValues<QuestionWinnerAnnouncementMode>())
+                    {
+                        if (mode == Model.Quiz.QuestionWinnerAnnouncementMode)
+                        {
+                            <option value="@mode" selected>@mode</option>
+                        }
+                        else
+                        {
+                            <option value="@mode">@mode</option>
+                        }
+                    }
+                </select>
+                <label class="form-label mt-3">Scoring mode</label>
+                <select class="form-select" name="ScoringMode">
+                    @foreach (var mode in Enum.GetValues<ScoringMode>())
+                    {
+                        <option value="@mode" selected="@(mode == Model.Quiz.ScoringMode)">@mode</option>
+                    }
+                </select>
+                <div class="form-text">Standard awards the configured points. SpeedBased rewards faster correct answers. NoPoints runs without scores.</div>
+                <div class="form-text">Manual reveal lets the host choose one guest, the top three, or skip each round.</div>
+                <label class="form-label mt-3">Cumulative scoreboard</label>
+                <select class="form-select" name="LeaderboardAnnouncementMode">
+                    @foreach (var mode in Enum.GetValues<LeaderboardAnnouncementMode>())
+                    {
+                        if (mode == Model.Quiz.LeaderboardAnnouncementMode)
+                        {
+                            <option value="@mode" selected>@mode</option>
+                        }
+                        else
+                        {
+                            <option value="@mode">@mode</option>
+                        }
+                    }
+                </select>
+                <div class="form-check mt-3">
+                    @if (Model.Quiz.PresentationScoreboardEnabled)
+                    {
+                        <input class="form-check-input" type="checkbox" name="PresentationScoreboardEnabled" value="true" checked />
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="checkbox" name="PresentationScoreboardEnabled" value="true" />
+                    }
+                    <input type="hidden" name="PresentationScoreboardEnabled" value="false" />
+                    <label class="form-check-label">Allow scoreboard on the presentation display</label>
+                </div>
+                <div class="form-check mt-3">
+                    @if (Model.Quiz.AutomaticallyAdvanceAfterTimeout)
+                    {
+                        <input class="form-check-input" type="checkbox" name="AutomaticallyAdvanceAfterTimeout" value="true" checked />
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="checkbox" name="AutomaticallyAdvanceAfterTimeout" value="true" />
+                    }
+                    <input type="hidden" name="AutomaticallyAdvanceAfterTimeout" value="false" />
+                    <label class="form-check-label">Automatically open the next question after timeout</label>
+                </div>
+                <h3 class="h5 mt-4">Projector result sequence</h3>
+                <div class="row g-2">
+                    <div class="col-md-4">
+                        <label class="form-label">Answer graph</label>
+                        <input class="form-control" type="number" name="AnswerDistributionDisplaySeconds" min="3" max="15" value="@Model.Quiz.AnswerDistributionDisplaySeconds" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Winner animation</label>
+                        <input class="form-control" type="number" name="RoundWinnerDisplaySeconds" min="2" max="10" value="@Model.Quiz.RoundWinnerDisplaySeconds" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Leaderboard</label>
+                        <input class="form-control" type="number" name="LeaderboardDisplaySeconds" min="3" max="15" value="@Model.Quiz.LeaderboardDisplaySeconds" />
+                    </div>
+                </div>
+                <input type="hidden" name="AutoAdvanceDelaySeconds" value="@Model.Quiz.AutoAdvanceDelaySeconds" />
+                <div class="form-text">Seconds per projector screen. Manual winner announcements pause until the host reveals or skips.</div>
+                <h3 class="h5 mt-4">Lobby</h3>
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" name="AllowDuplicateNicknames" value="true" checked="@Model.Quiz.AllowDuplicateNicknames" />
+                    <input type="hidden" name="AllowDuplicateNicknames" value="false" />
+                    <label class="form-check-label">Allow duplicate nicknames</label>
+                </div>
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" name="AllowLateJoining" value="true" checked="@Model.Quiz.AllowLateJoining" />
+                    <input type="hidden" name="AllowLateJoining" value="false" />
+                    <label class="form-check-label">Allow guests to join after the quiz starts</label>
+                </div>
+                <label class="form-label mt-3">Maximum guests</label>
+                <input class="form-control" type="number" name="MaximumGuestCount" min="1" max="1000" value="@Model.Quiz.MaximumGuestCount" />
+                <h3 class="h5 mt-4">Display</h3>
+                <label class="form-label mt-3">Guest phone question display</label>
+                <select class="form-select" name="GuestQuestionDisplayMode">
+                    @foreach (var mode in Enum.GetValues<GuestQuestionDisplayMode>())
+                    {
+                        <option value="@mode" selected="@(mode == Model.Quiz.GuestQuestionDisplayMode)">@mode</option>
+                    }
+                </select>
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" name="ShowCorrectAnswerFeedback" value="true" checked="@Model.Quiz.ShowCorrectAnswerFeedback" />
+                    <input type="hidden" name="ShowCorrectAnswerFeedback" value="false" />
+                    <label class="form-check-label">Show correct answers after each round</label>
+                </div>
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" name="ShowAnswerDistributionChart" value="true" checked="@Model.Quiz.ShowAnswerDistributionChart" />
+                    <input type="hidden" name="ShowAnswerDistributionChart" value="false" />
+                    <label class="form-check-label">Show answer distribution chart after each round</label>
+                </div>
+                <label class="form-label mt-3">Winner reveal animation</label>
+                <select class="form-select" name="WinnerRevealAnimation">
+                    @foreach (var mode in Enum.GetValues<WinnerRevealAnimation>())
+                    {
+                        <option value="@mode" selected="@(mode == Model.Quiz.WinnerRevealAnimation)">@mode</option>
+                    }
+                </select>
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" name="ShowParticipantListOnDisplay" value="true" checked="@Model.Quiz.ShowParticipantListOnDisplay" />
+                    <input type="hidden" name="ShowParticipantListOnDisplay" value="false" />
+                    <label class="form-check-label">Show participant names on the lobby display</label>
+                </div>
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" name="ShuffleQuestionOrder" value="true" checked="@Model.Quiz.ShuffleQuestionOrder" />
+                    <input type="hidden" name="ShuffleQuestionOrder" value="false" />
+                    <label class="form-check-label">Shuffle question order for each live session</label>
+                </div>
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" name="ShuffleAnswerOptions" value="true" checked="@Model.Quiz.ShuffleAnswerOptions" />
+                    <input type="hidden" name="ShuffleAnswerOptions" value="false" />
+                    <label class="form-check-label">Shuffle answer choices</label>
+                </div>
+                <button class="btn btn-outline-primary mt-3" type="submit">Save details</button>
+            </form>
+        </div>
+        <div class="card editor-card mt-4">
+            <h2>Questions</h2>
+            @if (Model.Quiz.Questions.Count == 0)
+            {
+                <p class="text-muted">No questions yet.</p>
+            }
+            @foreach (var question in Model.Quiz.Questions.OrderBy(x => x.SortOrder))
+            {
+                <article class="question-row">
+                    <div>
+                        <div class="quiz-meta">@question.TimerSeconds sec &middot; @question.BasePoints pts @(question.ImagePath is null ? "" : " | Image round")</div>
+                        <strong>@question.Text</strong>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-sm btn-outline-primary" asp-action="EditQuestion" asp-route-quizId="@Model.Quiz.Id" asp-route-questionId="@question.Id">Edit</a>
+                        <form asp-action="DeleteQuestion" asp-route-quizId="@Model.Quiz.Id" asp-route-questionId="@question.Id" method="post">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+    <aside class="card editor-card">
+        <h2>Add question</h2>
+        <p class="text-muted">Upload an optional image for a Guess the Image round.</p>
+        <form asp-action="AddQuestion" asp-route-id="@Model.Quiz.Id" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <label class="form-label">Question</label>
+            <textarea class="form-control" name="Text" rows="3" maxlength="500" required>@Model.NewQuestion.Text</textarea>
+            <div class="row mt-3">
+                <div class="col">
+                    <label class="form-label">Timer seconds</label>
+                    <input class="form-control" type="number" name="TimerSeconds" min="5" max="180" value="@Model.NewQuestion.TimerSeconds" />
+                </div>
+                <div class="col">
+                    <label class="form-label">Points</label>
+                    <input class="form-control" type="number" name="BasePoints" min="100" max="5000" value="@Model.NewQuestion.BasePoints" />
+                </div>
+            </div>
+            <label class="form-label mt-3">Image (optional)</label>
+            <input class="form-control" type="file" name="Image" accept=".jpg,.jpeg,.png,.webp,.gif" />
+            <label class="form-label mt-3">Answers</label>
+            @for (var index = 0; index < 4; index++)
+            {
+                <div class="input-group mb-2">
+                    <div class="input-group-text">
+                        <input class="form-check-input mt-0" type="radio" name="CorrectOptionIndex" value="@index" @(Model.NewQuestion.CorrectOptionIndex == index ? "checked" : "") aria-label="Correct answer" />
+                    </div>
+                    <input class="form-control" name="Options[@index]" maxlength="240" placeholder="Answer @(index + 1)@(index > 1 ? " (optional)" : "")" value="@Model.NewQuestion.Options.ElementAtOrDefault(index)" />
+                </div>
+            }
+            <button class="btn btn-primary w-100 mt-2" type="submit">Add question</button>
+        </form>
+    </aside>
+</div>
+@if (!Model.Quiz.IsArchived)
+{
+    <form class="mt-4" asp-action="ArchiveQuiz" asp-route-id="@Model.Quiz.Id" method="post">
+        <button class="btn btn-sm btn-outline-danger" type="submit" onclick="return confirm('Archive this quiz? Its questions and game history will be preserved.');">Archive quiz</button>
+    </form>
+}
+else
+{
+    <div class="alert alert-secondary mt-4">
+        This quiz is archived. Its questions and history are preserved, but it cannot be launched until restored.
+    </div>
+    <form class="mt-3" asp-action="RestoreQuiz" asp-route-id="@Model.Quiz.Id" method="post">
+        <button class="btn btn-success" type="submit">Restore quiz</button>
+    </form>
+}

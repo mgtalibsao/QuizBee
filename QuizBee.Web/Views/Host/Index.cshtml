@@ -1,0 +1,79 @@
+@model IReadOnlyList<Quiz>
+@{
+    ViewData["Title"] = "Host dashboard";
+    var activeQuizzes = Model.Where(x => !x.IsArchived).ToList();
+    var archivedQuizzes = Model.Where(x => x.IsArchived).ToList();
+}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">HOST DASHBOARD</p>
+        <h1>Your quizzes</h1>
+    </div>
+    <a class="btn btn-primary" asp-action="CreateQuiz">Create quiz</a>
+</div>
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success">@success</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+@if (Model.Count == 0)
+{
+    <div class="card empty-state">
+        <h2>Create your first quiz</h2>
+        <p>Add standard or image-based multiple-choice questions, then launch a live room.</p>
+    </div>
+}
+else
+{
+    <section class="quiz-section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">READY TO PLAY</p>
+                <h2>Active quizzes</h2>
+            </div>
+            <span class="section-count">@activeQuizzes.Count</span>
+        </div>
+        @if (activeQuizzes.Count == 0)
+        {
+            <div class="card empty-state">
+                <p>No active quizzes. Restore one from the archive or create a new quiz.</p>
+            </div>
+        }
+        else
+        {
+            <div class="quiz-grid">
+                @foreach (var quiz in activeQuizzes)
+                {
+                    <partial name="_QuizCard" model="quiz" />
+                }
+            </div>
+        }
+    </section>
+    <section class="quiz-section mt-5">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">PRESERVED HISTORY</p>
+                <h2>Archived quizzes</h2>
+            </div>
+            <span class="section-count">@archivedQuizzes.Count</span>
+        </div>
+        @if (archivedQuizzes.Count == 0)
+        {
+            <div class="card empty-state">
+                <p>No archived quizzes.</p>
+            </div>
+        }
+        else
+        {
+            <div class="quiz-grid">
+                @foreach (var quiz in archivedQuizzes)
+                {
+                    <partial name="_QuizCard" model="quiz" />
+                }
+            </div>
+        }
+    </section>
+}

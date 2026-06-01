@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="title desc">
+  <title id="title">Ethernet cable</title>
+  <desc id="desc">A simple illustration of an Ethernet network cable and connector</desc>
+  <rect width="900" height="500" fill="#eefaf6"/>
+  <path d="M70 355c190 0 205-165 380-165 90 0 125 32 168 32" fill="none" stroke="#167b67" stroke-width="42" stroke-linecap="round"/>
+  <path d="M586 156h190v142H586z" fill="#d8e8e5" stroke="#24344d" stroke-width="16"/>
+  <path d="M620 128h126v44H620z" fill="#d8e8e5" stroke="#24344d" stroke-width="16"/>
+  <g fill="#c9902f">
+    <path d="M620 188h14v58h-14zm23 0h14v58h-14zm23 0h14v58h-14zm23 0h14v58h-14zm23 0h14v58h-14zm23 0h14v58h-14z"/>
+  </g>
+</svg>

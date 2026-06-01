@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="title desc">
+  <title id="title">Computer keyboard</title>
+  <desc id="desc">A simple illustration of a desktop computer keyboard</desc>
+  <rect width="900" height="500" fill="#eef4ff"/>
+  <rect x="90" y="115" width="720" height="270" rx="28" fill="#24344d"/>
+  <g fill="#f8fbff">
+    <path d="M135 160h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55z"/>
+    <path d="M150 218h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55z"/>
+    <path d="M170 276h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55zm70 0h55v42h-55z"/>
+    <rect x="275" y="334" width="350" height="28" rx="8"/>
+  </g>
+</svg>

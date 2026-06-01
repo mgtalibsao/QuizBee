@@ -1,0 +1,19 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Host sign in";
+}
+<div class="narrow-card card">
+    <p class="eyebrow">HOST ACCESS</p>
+    <h1 class="h2">Sign in</h1>
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input asp-for="ReturnUrl" type="hidden" />
+        <label asp-for="Username" class="form-label mt-3"></label>
+        <input asp-for="Username" class="form-control" autocomplete="username" />
+        <span asp-validation-for="Username" class="text-danger"></span>
+        <label asp-for="Password" class="form-label mt-3"></label>
+        <input asp-for="Password" class="form-control" autocomplete="current-password" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+        <button class="btn btn-primary w-100 mt-4" type="submit">Sign in</button>
+    </form>
+</div>

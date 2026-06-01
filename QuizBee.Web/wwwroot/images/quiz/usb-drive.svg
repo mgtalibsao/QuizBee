@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="title desc">
+  <title id="title">USB flash drive</title>
+  <desc id="desc">A simple illustration of a USB flash drive</desc>
+  <rect width="900" height="500" fill="#fff7ed"/>
+  <rect x="170" y="165" width="390" height="170" rx="34" fill="#2766b1"/>
+  <rect x="540" y="195" width="190" height="110" fill="#dbe5ef" stroke="#24344d" stroke-width="14"/>
+  <path d="M590 217h55v30h-55zm0 38h55v30h-55z" fill="#24344d"/>
+  <circle cx="255" cy="250" r="34" fill="#eef5ff"/>
+  <path d="M255 218v65m0-65-20 20m20-20 20 20m-20 45-20-20m20 20 20-20" fill="none" stroke="#2766b1" stroke-width="10" stroke-linecap="round"/>
+</svg>
